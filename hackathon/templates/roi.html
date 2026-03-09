@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mt-4 mb-5">
+    <div class="col-12 text-center mb-5">
+        <h1 class="display-5 fw-bold text-gradient mb-3"><i class="fas fa-chart-line me-3"></i>Return on Investment
+            (ROI) Calculator</h1>
+        <p class="lead text-muted">See how AI diagnostics dramatically reduces operational healthcare costs.</p>
+    </div>
+
+    <!-- Inputs -->
+    <div class="col-lg-5 mb-4 mb-lg-0">
+        <div class="card shadow-lg border-0 glass-card p-4" style="border-radius: 1.5rem;">
+            <h4 class="mb-4 fw-bold">Clinic Assumptions</h4>
+
+            <div class="mb-4">
+                <label for="patientsPerDay" class="form-label fw-bold text-secondary">Patients Screened Per Day: <span
+                        id="patientsVal" class="text-primary fs-5 ms-2">100</span></label>
+                <input type="range" class="form-range custom-range" id="patientsPerDay" min="10" max="1000" step="10"
+                    value="100" oninput="document.getElementById('patientsVal').innerText=this.value; calculateROI()">
+            </div>
+
+            <div class="mb-4">
+                <label for="manualCost" class="form-label fw-bold text-secondary">Cost of Manual Microscopy Test
+                    (₹):</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-0 fw-bold">₹</span>
+                    <input type="number" class="form-control form-control-lg border-0 bg-light shadow-sm"
+                        id="manualCost" value="400" oninput="calculateROI()">
+                </div>
+                <small class="text-muted mt-2 d-block"><i class="fas fa-info-circle me-1"></i>Includes lab technician
+                    time, reagent, and equipment wear.</small>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-bold text-secondary">Cost of AI Screening (₹):</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-primary text-white border-0 fw-bold">₹</span>
+                    <input type="number"
+                        class="form-control form-control-lg border-0 bg-primary text-white shadow-sm fw-bold"
+                        id="aiCost" value="10" readonly>
+                </div>
+                <small class="text-muted mt-2 d-block"><i class="fas fa-bolt text-warning me-1"></i>Flat compute/server
+                    cost</small>
+            </div>
+
+            <hr>
+            <div class="d-grid mt-4">
+                <button class="btn btn-primary btn-lg custom-btn" onclick="calculateROI()"><i
+                        class="fas fa-calculator me-2"></i>Recalculate Savings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results -->
+    <div class="col-lg-7">
+        <div class="row g-4 mb-4">
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0 roi-card h-100 p-3" style="border-radius: 1.5rem;">
+                    <h6 class="text-muted text-uppercase fw-bold"><i class="fas fa-user-clock me-2"></i>Daily Manual
+                        Cost</h6>
+                    <h3 class="fw-bold text-danger mt-2" id="dailyManualCost">₹40,000</h3>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0 roi-card h-100 p-3" style="border-radius: 1.5rem;">
+                    <h6 class="text-muted text-uppercase fw-bold"><i class="fas fa-robot me-2"></i>Daily AI Cost</h6>
+                    <h3 class="fw-bold text-info mt-2" id="dailyAICost">₹1,000</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-lg border-0 bg-success-gradient text-white mb-4" style="border-radius: 1.5rem;">
+            <div class="card-body p-5 pb-4 text-center">
+                <h5 class="text-white-50 text-uppercase fw-bold mb-3"><i class="fas fa-piggy-bank me-2"></i>Monthly
+                    Savings</h5>
+                <h1 class="display-3 fw-bold mb-0" id="monthlySavings">₹11,70,000</h1>
+                <p class="fs-5 mt-3 mb-0">Projected savings over 30 days of operation.</p>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0 bg-light p-4 text-center" style="border-radius: 1.5rem;">
+            <h5 class="text-secondary text-uppercase fw-bold mb-3"><i class="fas fa-percentage me-2"></i>Cost Reduction
+                (ROI)</h5>
+            <h1 class="display-5 fw-bold text-primary mb-0" id="roiPercent">97.5%</h1>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calculateROI() {
+        const patients = parseInt(document.getElementById('patientsPerDay').value) || 0;
+        const manualCost = parseInt(document.getElementById('manualCost').value) || 0;
+        const aiCost = parseInt(document.getElementById('aiCost').value) || 10;
+
+        const dailyManual = patients * manualCost;
+        const dailyAI = patients * aiCost;
+        const dailySavings = dailyManual - dailyAI;
+        const monthlySavings = dailySavings * 30;
+
+        // ROI calculation as percentage of manual cost saved
+        let roiPercentage = 0;
+        if (dailyManual > 0) {
+            roiPercentage = (dailySavings / dailyManual) * 100;
+        }
+
+        // formatting standard Indian Rupees
+        const formatter = new Intl.NumberFormat('en-IN', {
+            style: 'currency',
+            currency: 'INR',
+            maximumFractionDigits: 0
+        });
+
+        document.getElementById('dailyManualCost').innerText = formatter.format(dailyManual);
+        document.getElementById('dailyAICost').innerText = formatter.format(dailyAI);
+        document.getElementById('monthlySavings').innerText = formatter.format(monthlySavings);
+        document.getElementById('roiPercent').innerText = roiPercentage.toFixed(1) + "%";
+    }
+
+    // Default load
+    document.addEventListener("DOMContentLoaded", () => calculateROI());
+</script>
+{% endblock %}

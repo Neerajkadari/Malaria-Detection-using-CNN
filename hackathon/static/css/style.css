@@ -1,0 +1,107 @@
+/* Modern Medical Dashboard Variables */
+:root {
+    --primary-blue: #0A58CA;
+    --medical-teal: #20C997;
+    --light-bg: #F8F9FA;
+    --dark-text: #212529;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--light-bg);
+    color: var(--dark-text);
+}
+
+/* Gradients */
+.bg-primary-gradient {
+    background: linear-gradient(135deg, #0A58CA, #0d6efd);
+}
+
+.text-gradient {
+    background: -webkit-linear-gradient(45deg, #0A58CA, #20C997);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.bg-gradient-recommendation {
+    background: linear-gradient(to right, #6f42c1, #0d6efd);
+}
+
+.bg-success-gradient {
+    background: linear-gradient(135deg, #198754, #20C997);
+}
+
+/* UI Elements */
+.glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.feature-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 1.25rem;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, .15) !important;
+}
+
+.roi-card {
+    transition: transform 0.3s ease;
+}
+
+.roi-card:hover {
+    transform: scale(1.02);
+}
+
+.custom-btn {
+    border-radius: 50px;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.custom-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.4);
+}
+
+.custom-btn-outline {
+    border-radius: 50px;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+/* Upload Area */
+.upload-zone {
+    transition: all 0.3s ease;
+}
+
+.upload-zone:hover {
+    background-color: #e9ecef !important;
+    border-color: #0d6efd !important;
+}
+
+.upload-zone.dragover {
+    background-color: rgba(13, 110, 253, 0.1) !important;
+    border-color: #0d6efd !important;
+}
+
+/* Navbar */
+.navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+}
+
+.nav-link {
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    margin-left: 1rem;
+}

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row align-items-center hero-section py-5">
+    <div class="col-md-6 text-center text-md-start mb-4 mb-md-0">
+        <h1 class="display-5 fw-bold text-gradient">AI-Powered Malaria Diagnostics</h1>
+        <p class="lead mt-3 text-muted">A rapid, high-confidence clinical screening tool powered by deep learning.
+            Elevating healthcare efficiency with state-of-the-art computer vision.</p>
+        <div class="mt-4">
+            <a href="/predict" class="btn btn-primary btn-lg custom-btn me-2">Start Screening</a>
+            <a href="/roi" class="btn btn-outline-primary btn-lg custom-btn-outline">Calculate ROI</a>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card glass-card border-0 shadow-lg" style="overflow:hidden; border-radius: 1rem;">
+            <!-- Placeholder for hero image or animation -->
+            <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Microscope Research" class="img-fluid" style="border-radius:1rem;">
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <!-- Feature Cards -->
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm feature-card border-0">
+            <div class="card-body text-center p-4">
+                <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+                <h4 class="fw-bold">Explainable AI</h4>
+                <p class="text-muted">Uses Grad-CAM heatmaps to highlight infected regions, building diagnostic trust
+                    with physicians.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm feature-card border-0">
+            <div class="card-body text-center p-4">
+                <i class="fas fa-stethoscope fa-3x text-info mb-3"></i>
+                <h4 class="fw-bold">Clinical Recommendations</h4>
+                <p class="text-muted">Generates automated next steps based on AI findings according to standard clinical
+                    protocols.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm feature-card border-0">
+            <div class="card-body text-center p-4">
+                <i class="fas fa-money-bill-wave fa-3x text-success mb-3"></i>
+                <h4 class="fw-bold">High ROI Impact</h4>
+                <p class="text-muted">Drives down screening costs from hundreds to less than ₹10 per test with a clear
+                    impact dashboard.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
